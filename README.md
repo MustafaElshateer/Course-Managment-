@@ -83,7 +83,6 @@ The main goal is to demonstrate clean component structure, Angular routing, reac
 * Lazy-loaded courses routes.
 * Reusable table component.
 * Route guard for unsaved changes.
-* Loading skeleton/page loader.
 * Error state component.
 * Clean feature-based folder structure.
 * No `any` usage in the application code.
