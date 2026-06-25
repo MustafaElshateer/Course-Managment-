@@ -1,0 +1,233 @@
+<div class="min-h-screen bg-gray-50 p-4 md:p-6">
+  <div class="mx-auto max-w-4xl">
+    <!-- Header -->
+    <div class="mb-6">
+      <button
+        type="button"
+        class="mb-4 text-sm font-medium text-blue-600 hover:text-blue-700"
+        (click)="onCancel()"
+      >
+        ← Back to Courses
+      </button>
+
+      <h1 class="text-2xl font-bold text-gray-900">
+        {{ pageTitle() }}
+      </h1>
+
+      <p class="mt-1 text-sm text-gray-500">Fill in the course information below.</p>
+    </div>
+
+    <!-- Loading -->
+    <app-page-loader *ngIf="loading()" [rows]="5"></app-page-loader>
+
+    <!-- Error -->
+    <app-error-state
+      *ngIf="!loading() && errorMessage()"
+      title="Failed to load course"
+      [message]="errorMessage()"
+      retryText="Retry"
+      (retry)="reloadCourse()"
+    ></app-error-state>
+
+    <!-- Form -->
+    <form
+      *ngIf="!loading() && !errorMessage()"
+      [formGroup]="form"
+      class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+      (ngSubmit)="onSubmit()"
+    >
+      <div class="grid gap-5 md:grid-cols-2">
+        <!-- Course Name -->
+        <div>
+          <label class="mb-1 block text-sm font-medium text-gray-700">
+            Course Name <span class="text-red-500">*</span>
+          </label>
+
+          <input
+            type="text"
+            formControlName="courseName"
+            placeholder="Example: Angular Fundamentals"
+            class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          />
+
+          <p
+            *ngIf="courseName.touched && courseName.hasError('required')"
+            class="mt-1 text-xs text-red-600"
+          >
+            {{ errorMessages.courseName.required }}
+          </p>
+
+          <p
+            *ngIf="courseName.touched && courseName.hasError('minlength')"
+            class="mt-1 text-xs text-red-600"
+          >
+            {{ errorMessages.courseName.minlength }}
+          </p>
+        </div>
+
+        <!-- Instructor Name -->
+        <div>
+          <label class="mb-1 block text-sm font-medium text-gray-700">
+            Instructor Name <span class="text-red-500">*</span>
+          </label>
+
+          <input
+            type="text"
+            formControlName="instructorName"
+            placeholder="Example: Ahmed Ali"
+            class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          />
+
+          <p
+            *ngIf="instructorName.touched && instructorName.hasError('required')"
+            class="mt-1 text-xs text-red-600"
+          >
+            {{ errorMessages.instructorName.required }}
+          </p>
+        </div>
+
+        <!-- Category -->
+        <div>
+          <label class="mb-1 block text-sm font-medium text-gray-700">
+            Category <span class="text-red-500">*</span>
+          </label>
+
+          <select
+            formControlName="category"
+            class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          >
+            <option value="">Select Category</option>
+
+            <option *ngFor="let categoryItem of courseCategories" [value]="categoryItem">
+              {{ categoryItem }}
+            </option>
+          </select>
+
+          <p
+            *ngIf="category.touched && category.hasError('required')"
+            class="mt-1 text-xs text-red-600"
+          >
+            {{ errorMessages.category.required }}
+          </p>
+        </div>
+
+        <!-- Status -->
+        <div>
+          <label class="mb-1 block text-sm font-medium text-gray-700">
+            Status <span class="text-red-500">*</span>
+          </label>
+
+          <select
+            formControlName="status"
+            class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          >
+            <option *ngFor="let statusItem of courseStatuses" [value]="statusItem">
+              {{ statusItem }}
+            </option>
+          </select>
+
+          <p
+            *ngIf="status.touched && status.hasError('required')"
+            class="mt-1 text-xs text-red-600"
+          >
+            {{ errorMessages.status.required }}
+          </p>
+        </div>
+
+        <!-- Duration -->
+        <div>
+          <label class="mb-1 block text-sm font-medium text-gray-700">
+            Duration in Hours <span class="text-red-500">*</span>
+          </label>
+
+          <input
+            type="number"
+            formControlName="duration"
+            min="1"
+            class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          />
+
+          <p
+            *ngIf="duration.touched && duration.hasError('required')"
+            class="mt-1 text-xs text-red-600"
+          >
+            {{ errorMessages.duration.required }}
+          </p>
+
+          <p *ngIf="duration.touched && duration.hasError('min')" class="mt-1 text-xs text-red-600">
+            {{ errorMessages.duration.min }}
+          </p>
+        </div>
+
+        <!-- Price -->
+        <div>
+          <label class="mb-1 block text-sm font-medium text-gray-700">
+            Price <span class="text-red-500">*</span>
+          </label>
+
+          <input
+            type="number"
+            formControlName="price"
+            min="0"
+            class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          />
+
+          <p *ngIf="price.touched && price.hasError('required')" class="mt-1 text-xs text-red-600">
+            {{ errorMessages.price.required }}
+          </p>
+
+          <p *ngIf="price.touched && price.hasError('min')" class="mt-1 text-xs text-red-600">
+            {{ errorMessages.price.min }}
+          </p>
+        </div>
+
+        <!-- Description -->
+        <div class="md:col-span-2">
+          <label class="mb-1 block text-sm font-medium text-gray-700"> Description </label>
+
+          <textarea
+            formControlName="description"
+            rows="5"
+            placeholder="Write a short course description..."
+            class="w-full resize-none rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          ></textarea>
+
+          <div class="mt-1 flex items-center justify-between">
+            <p
+              *ngIf="description.touched && description.hasError('maxlength')"
+              class="text-xs text-red-600"
+            >
+              {{ errorMessages.description.maxlength }}
+            </p>
+
+            <p class="ml-auto text-xs text-gray-400">
+              {{ description.value.length }}/{{ descriptionMaxLength }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div
+        class="mt-8 flex flex-col-reverse gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:justify-end"
+      >
+        <button
+          type="button"
+          class="rounded-xl border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+          [disabled]="saving()"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
+          [disabled]="isSubmitDisabled()"
+        >
+          {{ saving() ? 'Saving...' : submitButtonText() }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<div
+  *ngIf="toast().visible"
+  class="fixed bottom-6 right-6 z-50 flex min-w-72 items-center gap-3 rounded-2xl border px-5 py-4 shadow-lg"
+  [ngClass]="toastClass()"
+>
+  <div class="flex h-8 w-8 items-center justify-center rounded-full bg-white font-bold">
+    {{ icon() }}
+  </div>
+
+  <p class="text-sm font-medium">
+    {{ toast().message }}
+  </p>
+</div>

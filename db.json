@@ -1,0 +1,103 @@
+{
+  "courses": [
+    {
+      "id": "1",
+      "courseName": "Angular Fundamentals",
+      "instructorName": "Ahmed Ali",
+      "category": "Frontend",
+      "duration": 20,
+      "price": 1500,
+      "status": "Active",
+      "createdDate": "2026-06-01",
+      "description": "Learn Angular fundamentals including components, services, routing, reactive forms, and HTTP integration."
+    },
+    {
+      "id": "2",
+      "courseName": "Advanced Angular",
+      "instructorName": "Sara Mohamed",
+      "category": "Frontend",
+      "duration": 30,
+      "price": 2500,
+      "status": "Draft",
+      "createdDate": "2026-06-05",
+      "description": "Advanced Angular concepts including performance optimization, guards, interceptors, lazy loading, and scalable architecture."
+    },
+    {
+      "id": "3",
+      "courseName": "Node.js API Development",
+      "instructorName": "Omar Hassan",
+      "category": "Backend",
+      "duration": 25,
+      "price": 2000,
+      "status": "Active",
+      "createdDate": "2026-06-10",
+      "description": "Build REST APIs using Node.js, Express, validation, error handling, and database integration."
+    },
+    {
+      "id": "5",
+      "courseName": "Mastering Frontend",
+      "instructorName": "Mustafa Mahmoud",
+      "category": "Frontend",
+      "duration": 40,
+      "price": 3000,
+      "status": "Active",
+      "createdDate": "2026-06-25",
+      "description": "This course covers HTML, CSS, JavaScript, TypeScript, Angular, and frontend best practices."
+    },
+    {
+      "id": "6",
+      "courseName": "Spring Boot Essentials",
+      "instructorName": "Youssef Adel",
+      "category": "Backend",
+      "duration": 28,
+      "price": 2200,
+      "status": "Draft",
+      "createdDate": "2026-06-18",
+      "description": "Learn how to build backend applications using Spring Boot, REST APIs, validation, and layered architecture."
+    },
+    {
+      "id": "7",
+      "courseName": "Figma for Developers",
+      "instructorName": "Nour Khaled",
+      "category": "Design",
+      "duration": 12,
+      "price": 900,
+      "status": "Active",
+      "createdDate": "2026-06-20",
+      "description": "Learn how developers can read Figma designs, inspect spacing, export assets, and implement UI accurately."
+    },
+    {
+      "id": "8",
+      "courseName": "Mobile App Development",
+      "instructorName": "Karim Samir",
+      "category": "Mobile",
+      "duration": 35,
+      "price": 2800,
+      "status": "Active",
+      "createdDate": "2026-06-21",
+      "description": "Introduction to mobile app development concepts, UI patterns, API integration, and app deployment basics."
+    },
+    {
+      "id": "9",
+      "courseName": "DevOps Basics",
+      "instructorName": "Hassan Ibrahim",
+      "category": "DevOps",
+      "duration": 22,
+      "price": 1800,
+      "status": "Archived",
+      "createdDate": "2026-06-22",
+      "description": "Understand DevOps fundamentals including CI/CD, deployment pipelines, Docker basics, and environment management."
+    },
+    {
+      "id": "10",
+      "courseName": "TypeScript Deep Dive",
+      "instructorName": "Laila Mostafa",
+      "category": "Frontend",
+      "duration": 24,
+      "price": 2100,
+      "status": "Active",
+      "createdDate": "2026-06-24",
+      "description": "Advanced TypeScript concepts including types, interfaces, generics, utility types, strict typing, and clean code patterns."
+    }
+  ]
+}

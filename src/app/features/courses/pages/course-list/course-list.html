@@ -1,0 +1,108 @@
+<div class="min-h-screen bg-gray-50 p-4 md:p-6">
+  <div class="mx-auto max-w-7xl">
+    <!-- Header -->
+    <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">Courses</h1>
+
+        <p class="mt-1 text-sm text-gray-500">
+          Manage all courses, instructors, categories, and statuses.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+        (click)="onAddCourse()"
+      >
+        + Add Course
+      </button>
+    </div>
+
+    <!-- Filters -->
+    <div
+      class="mb-5 grid gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:grid-cols-[1fr_1fr_auto]"
+    >
+      <!-- Search -->
+      <div>
+        <label class="mb-1 block text-sm font-medium text-gray-700"> Search </label>
+
+        <input
+          type="text"
+          placeholder="Search by course name..."
+          class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          [ngModel]="searchTerm()"
+          (ngModelChange)="onSearchChange($event)"
+        />
+      </div>
+
+      <!-- Status -->
+      <div>
+        <label class="mb-1 block text-sm font-medium text-gray-700"> Status </label>
+
+        <select
+          class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          [ngModel]="selectedStatus()"
+          (ngModelChange)="onStatusChange($event)"
+        >
+          <option value="">All Statuses</option>
+
+          <option *ngFor="let status of courseStatuses" [value]="status">
+            {{ status }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Clear Filters -->
+      <div class="flex items-end">
+        <button
+          type="button"
+          class="w-full rounded-xl border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 md:w-auto"
+          [disabled]="!hasActiveFilters()"
+          (click)="clearFilters()"
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <app-error-state
+      *ngIf="!loading() && errorMessage()"
+      class="mb-5 block"
+      title="Failed to load courses"
+      [message]="errorMessage()"
+      retryText="Reload Courses"
+      (retry)="loadCourses()"
+    ></app-error-state>
+
+    <!-- Table -->
+    <app-reusable-table
+      *ngIf="!errorMessage()"
+      [columns]="columns"
+      [data]="paginatedCourses()"
+      [actions]="actions"
+      [loading]="loading()"
+      [sortKey]="sortKey()"
+      [sortDirection]="sortDirection()"
+      [pagination]="pagination()"
+      emptyMessage="No courses found."
+      (sortChange)="onSortChange($event)"
+      (pageChange)="onPageChange($event)"
+      (actionClick)="onTableAction($event)"
+    ></app-reusable-table>
+  </div>
+</div>
+
+<app-confirm-modal
+  [visible]="isDeleteModalVisible()"
+  title="Delete Course"
+  [message]="
+    'Are you sure you want to delete ' + (courseToDelete()?.courseName || 'this course') + '?'
+  "
+  [confirmText]="deleting() ? 'Deleting...' : 'Delete'"
+  cancelText="Cancel"
+  confirmStyle="danger"
+  (confirm)="confirmDelete()"
+  (cancel)="cancelDelete()"
+></app-confirm-modal>
